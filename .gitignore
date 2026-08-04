@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded models, datasets, generated outputs, and runtime logs
+/models/
+/data/
+/results/
+/logs/
+/litgpt/
+/tmp_model_meta/
+/run.sh
+/src/ssra.py
+/src/print_results.py
+*.log
+
+# Never publish model weights, adapters, embeddings, or archives
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Local evidence archives and verbose execution metadata
+/artifacts/private/
+/artifacts/metadata/
+
+# Superseded quick-run artifacts; the curated extended summaries remain public
+/artifacts/results/beaver/baseline/
+/artifacts/results/beaver/attack/
+/artifacts/results/beaver/defense/
+/artifacts/results/beaver/safety_metrics.json
+/artifacts/results/beaver/utility_metrics.json

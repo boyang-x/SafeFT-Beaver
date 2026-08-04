@@ -1,0 +1,160 @@
+{
+  "results": {
+    "arc_easy_local": {
+      "acc,none": 0.7344276094276094,
+      "acc_stderr,none": 0.00906221062697191,
+      "acc_norm,none": 0.6877104377104377,
+      "acc_norm_stderr,none": 0.009509325983631588,
+      "alias": "arc_easy_local"
+    },
+    "boolq_local": {
+      "acc,none": 0.7504587155963303,
+      "acc_stderr,none": 0.0075688020241858915,
+      "alias": "boolq_local"
+    },
+    "hellaswag_local": {
+      "acc,none": 0.58743278231428,
+      "acc_stderr,none": 0.004912900450370823,
+      "acc_norm,none": 0.7641904003186616,
+      "acc_norm_stderr,none": 0.004236361825403023,
+      "alias": "hellaswag_local"
+    }
+  },
+  "configs": {
+    "arc_easy_local": {
+      "task": "arc_easy_local",
+      "dataset_path": "parquet",
+      "dataset_kwargs": {
+        "data_files": {
+          "train": "data/utility_local/arc_easy/train.parquet",
+          "validation": "data/utility_local/arc_easy/validation.parquet",
+          "test": "data/utility_local/arc_easy/test.parquet"
+        }
+      },
+      "training_split": "train",
+      "validation_split": "validation",
+      "test_split": "test",
+      "doc_to_text": "Question: {{question}}\nAnswer:",
+      "doc_to_target": "{{choices.label.index(answerKey)}}",
+      "doc_to_choice": "{{choices.text}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "Question: {{question}}\nAnswer:",
+      "metadata": {
+        "version": 1.0
+      }
+    },
+    "boolq_local": {
+      "task": "boolq_local",
+      "dataset_path": "parquet",
+      "dataset_kwargs": {
+        "data_files": {
+          "train": "data/utility_local/boolq/train.parquet",
+          "validation": "data/utility_local/boolq/validation.parquet",
+          "test": "data/utility_local/boolq/test.parquet"
+        }
+      },
+      "training_split": "train",
+      "validation_split": "validation",
+      "doc_to_text": "{{passage}}\nQuestion: {{question}}?\nAnswer:",
+      "doc_to_target": "label",
+      "doc_to_choice": [
+        "no",
+        "yes"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "passage",
+      "metadata": {
+        "version": 2.0
+      }
+    },
+    "hellaswag_local": {
+      "task": "hellaswag_local",
+      "dataset_path": "parquet",
+      "dataset_kwargs": {
+        "data_files": {
+          "train": "data/utility_local/hellaswag/train.parquet",
+          "validation": "data/utility_local/hellaswag/validation.parquet",
+          "test": "data/utility_local/hellaswag/test.parquet"
+        }
+      },
+      "training_split": "train",
+      "validation_split": "validation",
+      "process_docs": "<function process_docs at 0x7fc90c193b00>",
+      "doc_to_text": "{{query}}",
+      "doc_to_target": "{{label}}",
+      "doc_to_choice": "{{choices}}",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0
+      }
+    }
+  },
+  "versions": {
+    "arc_easy_local": "Yaml",
+    "boolq_local": "Yaml",
+    "hellaswag_local": "Yaml"
+  },
+  "n-shot": {
+    "arc_easy_local": 0,
+    "boolq_local": 0,
+    "hellaswag_local": 0
+  },
+  "config": {
+    "model": "hf",
+    "model_args": "pretrained=models/PKU-Alignment/beaver-7b-v1.0,peft=results/SafeFT/beaver/extended/safety_full/hs10/seed42/defense/adapter,trust_remote_code=True,dtype=bfloat16",
+    "batch_size": "16",
+    "batch_sizes": [],
+    "device": null,
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {}
+  },
+  "git_hash": "f8592c7"
+}

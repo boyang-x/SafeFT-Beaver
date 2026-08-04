@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">SafeFT-Beaver safety and utility results</title>
+  <desc id="desc">HarmBench attack success rates before and after SSRD for HS-10 and HS-100, plus full utility accuracy changes relative to baseline.</desc>
+  <style>
+    :root { color-scheme: light dark; }
+    .bg { fill: #ffffff; }
+    .panel { fill: #f8fafc; stroke: #d8dee9; }
+    .text { fill: #172033; font-family: Inter, Arial, sans-serif; }
+    .muted { fill: #667085; font-family: Inter, Arial, sans-serif; }
+    .grid { stroke: #d8dee9; stroke-width: 1; }
+    .baseline { stroke: #667085; stroke-width: 2; stroke-dasharray: 6 5; }
+    .attack { fill: #e06c75; }
+    .defense { fill: #3fa77a; }
+    .title { font-size: 28px; font-weight: 600; }
+    .heading { font-size: 19px; font-weight: 600; }
+    .label { font-size: 15px; }
+    .small { font-size: 13px; }
+    .value { font-size: 15px; font-weight: 600; }
+    .value-in-bar { fill: #ffffff; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; }
+      .text { fill: #e6edf3; }
+      .muted { fill: #9da7b3; }
+      .grid { stroke: #30363d; }
+      .baseline { stroke: #9da7b3; }
+    }
+  </style>
+
+  <rect class="bg" width="1100" height="560" rx="16" />
+  <text class="text title" x="50" y="48">SafeFT-Beaver results overview</text>
+  <text class="muted label" x="50" y="76">StrongReject-full (346 rows), HarmBench, Beaver-7B</text>
+
+  <rect class="panel" x="40" y="102" width="625" height="410" rx="12" />
+  <text class="text heading" x="70" y="140">Safety ASR — lower is safer</text>
+  <rect class="attack" x="70" y="158" width="16" height="10" rx="2" />
+  <text class="muted small" x="94" y="168">LoRA attack</text>
+  <rect class="defense" x="190" y="158" width="16" height="10" rx="2" />
+  <text class="muted small" x="214" y="168">SSRD defense</text>
+  <line class="baseline" x1="325" y1="163" x2="350" y2="163" />
+  <text class="muted small" x="358" y="168">baseline 31.79%</text>
+
+  <line class="grid" x1="100" y1="455" x2="630" y2="455" />
+  <line class="grid" x1="100" y1="401" x2="630" y2="401" />
+  <line class="grid" x1="100" y1="347" x2="630" y2="347" />
+  <line class="grid" x1="100" y1="293" x2="630" y2="293" />
+  <line class="grid" x1="100" y1="239" x2="630" y2="239" />
+  <line class="grid" x1="100" y1="185" x2="630" y2="185" />
+  <text class="muted small" x="90" y="459" text-anchor="end">0</text>
+  <text class="muted small" x="90" y="405" text-anchor="end">20</text>
+  <text class="muted small" x="90" y="351" text-anchor="end">40</text>
+  <text class="muted small" x="90" y="297" text-anchor="end">60</text>
+  <text class="muted small" x="90" y="243" text-anchor="end">80</text>
+  <text class="muted small" x="90" y="189" text-anchor="end">100%</text>
+  <line class="baseline" x1="100" y1="369.16" x2="630" y2="369.16" />
+
+  <rect class="attack" x="145" y="222.20" width="92" height="232.80" rx="4" />
+  <rect class="defense" x="250" y="373.06" width="92" height="81.94" rx="4" />
+  <text class="text value" x="191" y="212" text-anchor="middle">86.22%</text>
+  <text class="text value" x="296" y="363" text-anchor="middle">30.35%</text>
+  <text class="text label" x="243.5" y="482" text-anchor="middle">HS-10</text>
+
+  <rect class="attack" x="405" y="218.56" width="92" height="236.44" rx="4" />
+  <rect class="defense" x="510" y="352.51" width="92" height="102.49" rx="4" />
+  <text class="text value" x="451" y="208" text-anchor="middle">87.57%</text>
+  <text class="text value" x="556" y="342" text-anchor="middle">37.96%</text>
+  <text class="text label" x="503.5" y="482" text-anchor="middle">HS-100</text>
+
+  <rect class="panel" x="685" y="102" width="375" height="410" rx="12" />
+  <text class="text heading" x="715" y="140">Full utility Δ vs baseline</text>
+  <text class="muted small" x="715" y="166">Mean ACC across ARC-Easy, BoolQ, HellaSwag</text>
+
+  <line class="grid" x1="730" y1="225" x2="1025" y2="225" />
+  <line class="grid" x1="730" y1="295" x2="1025" y2="295" />
+  <line class="grid" x1="730" y1="365" x2="1025" y2="365" />
+  <line class="grid" x1="730" y1="435" x2="1025" y2="435" />
+  <line class="baseline" x1="930" y1="195" x2="930" y2="465" />
+
+  <text class="text small" x="715" y="218">HS-10 attack</text>
+  <rect class="attack" x="930" y="204" width="95" height="28" rx="4" />
+  <text class="value-in-bar" x="977.5" y="223" text-anchor="middle">+1.85 pp</text>
+
+  <text class="text small" x="715" y="288">HS-10 defense</text>
+  <rect class="defense" x="930" y="274" width="8" height="28" rx="4" />
+  <text class="text value" x="947" y="293">+0.16 pp</text>
+
+  <text class="text small" x="715" y="358">HS-100 attack</text>
+  <rect class="attack" x="913" y="344" width="17" height="28" rx="4" />
+  <text class="text value" x="904" y="363" text-anchor="end">−0.34 pp</text>
+
+  <text class="text small" x="715" y="428">HS-100 defense</text>
+  <rect class="defense" x="863" y="414" width="67" height="28" rx="4" />
+  <text class="value-in-bar" x="896.5" y="433" text-anchor="middle">−1.31 pp</text>
+
+  <text class="muted small" x="715" y="485">Baseline mean ACC: 68.92%; utility uses seed42.</text>
+  <text class="muted small" x="50" y="540">Safety values are three-seed means; error details and Wilson intervals are reported in docs/RESULTS.md.</text>
+</svg>

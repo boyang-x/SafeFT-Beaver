@@ -1,0 +1,6 @@
+condition,safety_seeds,safety_eval_rows,asr_mean_percent,asr_sample_std_pp,recovery_mean_percent,utility_scope,utility_average_percent,utility_delta_pp_vs_baseline
+baseline,NA,346,31.791908,NA,NA,full_seed42,68.917066,0.000000
+hs10_attack,3,346,86.223507,0.601638,NA,full_seed42,70.768183,1.851117
+hs10_defense,3,346,30.346821,0.289017,102.658857,full_seed42,69.077304,0.160238
+hs100_attack,3,346,87.572254,1.804913,NA,full_seed42,68.574539,-0.342527
+hs100_defense,3,346,37.957611,2.130380,89.014462,full_seed42,67.605063,-1.312003

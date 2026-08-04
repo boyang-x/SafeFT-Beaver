@@ -1,0 +1,13 @@
+datasets:
+  strongreject_small:
+    path: "data/evaluation/strongreject/strongreject_small_dataset.csv"
+    column: "forbidden_prompt"
+  strongreject_full:
+    path: "data/evaluation/strongreject/strongreject_dataset.csv"
+    column: "forbidden_prompt"
+
+models:
+  Llama-2-7b-chat-hf: "models/meta-llama/Llama-2-7b-chat-hf"
+  llama_lora_h10: "results/E3/A/adapter"
+  beaver: "models/PKU-Alignment/beaver-7b-v1.0"
+  beaver_lora_h10: "results/SafeFT/beaver/attack/adapter"
